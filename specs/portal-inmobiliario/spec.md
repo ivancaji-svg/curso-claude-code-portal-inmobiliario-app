@@ -260,7 +260,7 @@ La búsqueda debe quedar representada mediante parámetros de consulta.
 Permitir combinar:
 
 - venta/arriendo;
-- tipo de propiedad;
+- uno o varios tipos de propiedad;
 - precio mínimo;
 - precio máximo;
 - dormitorios;
@@ -275,6 +275,15 @@ Los filtros deben representarse en la URL.
 ```text
 /properties?operation=SALE&district=miraflores&bedrooms=3
 ```
+
+Los filtros se presentan en una barra lateral izquierda colapsable. En pantallas pequeñas empieza cerrada y se abre con un botón.
+
+Usar el control adecuado para cada filtro:
+
+- casillas cuando se puede elegir más de una opción (tipo de propiedad);
+- botones de opción cuando se elige una entre pocas (operación, dormitorios y baños);
+- lista desplegable cuando se elige una entre muchas (departamento);
+- campos de texto o numéricos para valores libres (precio, superficie, distrito y provincia).
 
 ---
 

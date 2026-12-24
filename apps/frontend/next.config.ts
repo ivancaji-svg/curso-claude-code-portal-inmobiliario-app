@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
       { source: "/api/:path*", destination: `${readBackendUrl()}/api/:path*` },
     ];
   },
+  images: {
+    remotePatterns: [new URL("https://res.cloudinary.com/**")],
+  },
   turbopack: {
     rules: {
       "*.css": {

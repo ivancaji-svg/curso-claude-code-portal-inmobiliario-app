@@ -62,22 +62,22 @@
   - Actualizar comandos y documentación.
   - Validar que la landing y la API funcionan igual que antes.
 
-- [ ] **Paso 8 — PropertyCard y grid responsive**
+- [x] **Paso 8 — PropertyCard y grid responsive**
   - Crear componente reutilizable.
   - Imagen, título, precio, operación, ubicación, dormitorios, baños y superficie.
   - Crear grid responsive.
 
-- [ ] **Paso 9 — Catálogo**
+- [x] **Paso 9 — Catálogo**
   - Crear `/properties`.
   - Consumir API REST.
   - Mostrar propiedades publicadas.
 
-- [ ] **Paso 10 — Búsqueda**
+- [x] **Paso 10 — Búsqueda**
   - Búsqueda textual.
   - Título, distrito, provincia, departamento y descripción.
   - Reflejar búsqueda en query parameters.
 
-- [ ] **Paso 11 — Filtros**
+- [x] **Paso 11 — Filtros**
   - Venta/arriendo.
   - Tipo.
   - Rango de precio.
@@ -86,6 +86,11 @@
   - Superficie mínima.
   - Distrito/provincia/departamento.
   - Permitir filtros combinados.
+
+- [x] **Paso 11.1 — Filtros en barra lateral**
+  - Barra lateral izquierda colapsable y adaptada a móvil.
+  - Permitir elegir varios tipos de propiedad.
+  - Combinar casillas, botones de opción, lista desplegable y campos de texto.
 
 - [ ] **Paso 12 — Ordenamiento y estados**
   - Más recientes.

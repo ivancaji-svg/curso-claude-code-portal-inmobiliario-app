@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, it } from "vitest";
+import type { PropertyListQuery } from "@portal/shared/schemas/property-list-query";
 import { type Database, getDatabase } from "@/repositories/database/client";
 import {
   features,
@@ -135,6 +136,117 @@ describe("property-repository", () => {
       expect(await findPublishedProperties({ limit: 2 }, database)).toHaveLength(
         2,
       );
+    }));
+
+  it("busca en título, ubicación y descripción", () =>
+    inTemporaryTransaction(async (database) => {
+      const property = await createProperty(database, {
+        title: "Zafiro",
+        description: "Incluye mirador",
+        district: "Jesús María",
+        province: "Cañete",
+        department: "Áncash",
+      });
+      const search = async (text: string) =>
+        (await findPublishedProperties({ search: text }, database)).map(
+          ({ id }) => id,
+        );
+
+      for (const text of [
+        "zafiro",
+        "zafiro mirador",
+        "zafiro JESUS maria",
+        "zafiro canete",
+        "zafiro áncash",
+      ]) {
+        expect(await search(text), text).toEqual([property.id]);
+      }
+      expect(await search("zafiro inexistente")).toEqual([]);
+    }));
+
+  it("trata los comodines como texto y combina búsqueda y operación", () =>
+    inTemporaryTransaction(async (database) => {
+      const property = await createProperty(database, {
+        title: "Zafiro 100% remodelado",
+      });
+
+      expect(
+        await findPublishedProperties({ search: "zafiro 100%" }, database),
+      ).toHaveLength(1);
+      expect(
+        await findPublishedProperties({ search: "zaf_ro" }, database),
+      ).toEqual([]);
+      expect(
+        await findPublishedProperties({ search: "zafiro \\" }, database),
+      ).toEqual([]);
+      expect(
+        await findPublishedProperties(
+          { search: "zafiro", operation: "RENT" },
+          database,
+        ),
+      ).toEqual([]);
+      expect(property.operation).toBe("SALE");
+    }));
+
+  it("aplica cada filtro y permite combinarlos", () =>
+    inTemporaryTransaction(async (database) => {
+      const house = await createProperty(database, {
+        title: "Zafiro casa",
+        type: "HOUSE",
+        price: 200000,
+        bedrooms: 3,
+        bathrooms: 2,
+        usableArea: 120,
+        district: "Jesús María",
+        province: "Lima",
+        department: "Lima",
+      });
+      const land = await createProperty(database, {
+        title: "Zafiro terreno",
+        type: "LAND",
+        price: 90000,
+        district: "Cayma",
+        province: "Arequipa",
+        department: "Arequipa",
+      });
+      const find = async (query: PropertyListQuery) =>
+        (await findPublishedProperties({ search: "zafiro", ...query }, database))
+          .map(({ id }) => id)
+          .sort();
+
+      expect(await find({})).toEqual([house.id, land.id].sort());
+
+      const queriesForHouse: PropertyListQuery[] = [
+        { type: ["HOUSE"] },
+        { minPrice: 90001 },
+        { minPrice: 200000, maxPrice: 200000 },
+        { bedrooms: 2 },
+        { bedrooms: 3 },
+        { bathrooms: 2 },
+        { minUsableArea: 120 },
+        { district: "jesus-maria" },
+        { province: "LIMA" },
+        { department: "lima" },
+        {
+          operation: "SALE",
+          type: ["HOUSE", "OFFICE"],
+          maxPrice: 250000,
+          bedrooms: 3,
+          bathrooms: 1,
+          minUsableArea: 100,
+          district: "Jesús María",
+        },
+      ];
+      for (const query of queriesForHouse) {
+        expect(await find(query), JSON.stringify(query)).toEqual([house.id]);
+      }
+
+      expect(await find({ type: ["HOUSE", "LAND"] })).toEqual(
+        [house.id, land.id].sort(),
+      );
+      expect(await find({ maxPrice: 90000 })).toEqual([land.id]);
+      expect(await find({ bedrooms: 4 })).toEqual([]);
+      expect(await find({ type: ["HOUSE"], department: "Arequipa" })).toEqual([]);
     }));
 
   it("no obtiene el detalle de una propiedad sin publicar", () =>

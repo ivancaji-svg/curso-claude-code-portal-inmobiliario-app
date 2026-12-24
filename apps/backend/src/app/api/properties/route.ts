@@ -17,7 +17,7 @@ export async function GET(request: Request) {
 
   if (!query.success) {
     const parameterNames = [
-      ...new Set(query.error.issues.map(({ path }) => path.join("."))),
+      ...new Set(query.error.issues.map(({ path }) => String(path[0]))),
     ];
     return errorResponse(
       `Parámetros no válidos: ${parameterNames.join(", ")}`,

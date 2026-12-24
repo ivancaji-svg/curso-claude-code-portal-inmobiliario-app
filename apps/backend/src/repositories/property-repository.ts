@@ -1,4 +1,15 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gte,
+  inArray,
+  lte,
+  sql,
+  type SQL,
+  type SQLWrapper,
+} from "drizzle-orm";
 import { type Database, getDatabase } from "@/repositories/database/client";
 import { properties, propertyImages } from "@/repositories/database/schema";
 import type { PropertyListQuery } from "@portal/shared/schemas/property-list-query";
@@ -8,8 +19,62 @@ const primaryImageFirst = [
   asc(propertyImages.position),
 ];
 
+const searchableText = sql`concat_ws(' ', ${properties.title}, ${properties.district}, ${properties.province}, ${properties.department}, ${properties.description})`;
+
+/** Exige que aparezcan todas las palabras, sin distinguir tildes ni mayúsculas. */
+function containsWords(source: SQLWrapper, text: string) {
+  const conditions = text
+    .split(/\s+/)
+    .filter(Boolean)
+    // % y _ son comodines de ILIKE: se escapan para buscarlos literalmente.
+    .map((word) => `%${word.replace(/[\\%_]/g, "\\$&")}%`)
+    .map((pattern) => sql`unaccent(${source}) ilike unaccent(${pattern})`);
+
+  return and(...conditions);
+}
+
+/** Admite ubicaciones en formato de URL, como "jesus-maria". */
+function matchesLocation(column: SQLWrapper, location: string) {
+  return containsWords(column, location.replaceAll("-", " "));
+}
+
+function createFilterConditions(query: PropertyListQuery) {
+  const conditions: (SQL | undefined)[] = [];
+  const addCondition = <Value>(
+    value: Value | undefined,
+    createCondition: (value: Value) => SQL | undefined,
+  ) => {
+    if (value !== undefined) {
+      conditions.push(createCondition(value));
+    }
+  };
+
+  addCondition(query.search, (text) => containsWords(searchableText, text));
+  addCondition(query.operation, (value) => eq(properties.operation, value));
+  addCondition(query.type, (values) => inArray(properties.type, values));
+  addCondition(query.minPrice, (value) => gte(properties.price, value));
+  addCondition(query.maxPrice, (value) => lte(properties.price, value));
+  addCondition(query.bedrooms, (value) => gte(properties.bedrooms, value));
+  addCondition(query.bathrooms, (value) => gte(properties.bathrooms, value));
+  addCondition(query.minUsableArea, (value) =>
+    gte(properties.usableArea, value),
+  );
+  addCondition(query.district, (value) =>
+    matchesLocation(properties.district, value),
+  );
+  addCondition(query.province, (value) =>
+    matchesLocation(properties.province, value),
+  );
+  addCondition(query.department, (value) =>
+    matchesLocation(properties.department, value),
+  );
+  addCondition(query.featured, (value) => eq(properties.isFeatured, value));
+
+  return conditions;
+}
+
 export function findPublishedProperties(
-  { operation, featured, limit }: PropertyListQuery = {},
+  query: PropertyListQuery = {},
   database: Database = getDatabase(),
 ) {
   return database.query.properties.findMany({
@@ -34,10 +99,9 @@ export function findPublishedProperties(
     },
     where: and(
       eq(properties.isPublished, true),
-      operation && eq(properties.operation, operation),
-      featured === undefined ? undefined : eq(properties.isFeatured, featured),
+      ...createFilterConditions(query),
     ),
-    limit,
+    limit: query.limit,
     // El ID desempata para que el orden sea estable.
     orderBy: [desc(properties.createdAt), asc(properties.id)],
   });

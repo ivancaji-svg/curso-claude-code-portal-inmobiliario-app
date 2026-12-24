@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PropertyCatalog } from "@/components/catalog/property-catalog";
+
+export const metadata: Metadata = {
+  title: "Propiedades en venta y arriendo | Portal Inmobiliario",
+  description:
+    "Explora casas, departamentos, terrenos y oficinas en venta y arriendo en Perú.",
+};
+
+export default function PropertiesPage() {
+  return (
+    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+      {/* Los parámetros de la URL solo se conocen al atender la visita. */}
+      <Suspense fallback={<p role="status">Cargando propiedades…</p>}>
+        <PropertyCatalog />
+      </Suspense>
+    </div>
+  );
+}

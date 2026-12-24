@@ -222,6 +222,8 @@ department
 sort
 ```
 
+`type` admite varios valores separados por comas: `type=HOUSE,APARTMENT`.
+
 El filtrado y ordenamiento debe ejecutarse principalmente en PostgreSQL y no cargando todo el catálogo en el navegador.
 
 ## 10. Autenticación y autorización

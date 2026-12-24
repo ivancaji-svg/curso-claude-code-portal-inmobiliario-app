@@ -7,7 +7,7 @@ export function Hero() {
         <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-balance md:text-5xl">
           Encuentra tu próximo hogar en Perú
         </h1>
-        <p className="mt-4 max-w-xl text-lg text-muted-foreground">
+        <p className="mt-4 mb-8 max-w-xl text-lg text-muted-foreground">
           Casas, departamentos, terrenos y oficinas en venta y arriendo.
         </p>
         <PropertySearchForm />

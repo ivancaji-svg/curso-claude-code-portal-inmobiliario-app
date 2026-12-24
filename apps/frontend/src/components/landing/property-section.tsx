@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId } from "react";
-import { PropertyPreviewList } from "@/components/landing/property-preview-list";
+import { PropertyResults } from "@/components/property/property-results";
 import { useProperties } from "@/hooks/use-properties";
 import type { PropertyListQuery } from "@portal/shared/schemas/property-list-query";
 
@@ -41,24 +41,12 @@ export function PropertySection({
           {link.label}
         </Link>
       </div>
-      {properties ? (
-        <PropertyPreviewList properties={properties} />
-      ) : error ? (
-        <div role="alert">
-          <p>No pudimos cargar las propiedades.</p>
-          <button
-            type="button"
-            className="mt-3 rounded-md border border-border px-4 py-2 font-medium hover:bg-muted"
-            onClick={() => mutate()}
-          >
-            Reintentar
-          </button>
-        </div>
-      ) : (
-        <p role="status" className="min-h-40 text-muted-foreground">
-          Cargando propiedades…
-        </p>
-      )}
+      <PropertyResults
+        properties={properties}
+        hasError={Boolean(error)}
+        emptyMessage="Aún no hay propiedades disponibles en esta sección."
+        onRetry={() => mutate()}
+      />
     </section>
   );
 }

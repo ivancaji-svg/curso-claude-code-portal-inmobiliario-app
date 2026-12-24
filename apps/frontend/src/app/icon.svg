@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Una casa cuya puerta es un arco: el portal. -->
+  <rect width="32" height="32" rx="6" fill="#0c2830"/>
+  <path d="M16 4 28 14.5V27H4V14.5Z" fill="#f1f6f6"/>
+  <path d="M11 27V19a5 5 0 0 1 10 0V27Z" fill="#c81e62"/>
+</svg>

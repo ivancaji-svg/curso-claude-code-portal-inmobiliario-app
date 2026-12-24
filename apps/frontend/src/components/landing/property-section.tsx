@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId } from "react";
-import { PropertyPreviewList } from "@/components/landing/property-preview-list";
+import { PropertyResults } from "@/components/property/property-results";
 import { useProperties } from "@/hooks/use-properties";
 import type { PropertyListQuery } from "@portal/shared/schemas/property-list-query";
 
@@ -11,6 +11,7 @@ type PropertySectionProps = {
   description: string;
   query: PropertyListQuery;
   link: { label: string; href: string };
+  hasTintedBackground?: boolean;
 };
 
 export function PropertySection({
@@ -18,6 +19,7 @@ export function PropertySection({
   description,
   query,
   link,
+  hasTintedBackground = false,
 }: PropertySectionProps) {
   const headingId = useId();
   const { data: properties, error, mutate } = useProperties(query);
@@ -25,40 +27,31 @@ export function PropertySection({
   return (
     <section
       aria-labelledby={headingId}
-      className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6"
+      className={hasTintedBackground ? "bg-muted" : undefined}
     >
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <div>
-          <h2 id={headingId} className="text-2xl font-semibold tracking-tight">
-            {title}
-          </h2>
-          <p className="mt-1 text-muted-foreground">{description}</p>
-        </div>
-        <Link
-          href={link.href}
-          className="py-1 font-medium text-primary underline-offset-4 hover:underline"
-        >
-          {link.label}
-        </Link>
-      </div>
-      {properties ? (
-        <PropertyPreviewList properties={properties} />
-      ) : error ? (
-        <div role="alert">
-          <p>No pudimos cargar las propiedades.</p>
-          <button
-            type="button"
-            className="mt-3 rounded-md border border-border px-4 py-2 font-medium hover:bg-muted"
-            onClick={() => mutate()}
+      <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-24">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div>
+            <h2 id={headingId} className="font-display text-3xl md:text-4xl">
+              {title}
+            </h2>
+            <p className="mt-2 text-muted-foreground">{description}</p>
+          </div>
+          <Link
+            href={link.href}
+            className="py-1 font-medium text-primary underline-offset-4 hover:underline"
           >
-            Reintentar
-          </button>
+            {link.label}
+          </Link>
         </div>
-      ) : (
-        <p role="status" className="min-h-40 text-muted-foreground">
-          Cargando propiedades…
-        </p>
-      )}
+        <PropertyResults
+          properties={properties}
+          hasError={Boolean(error)}
+          emptyMessage="Aún no hay propiedades disponibles en esta sección."
+          skeletonCount={query.limit ?? 3}
+          onRetry={() => mutate()}
+        />
+      </div>
     </section>
   );
 }

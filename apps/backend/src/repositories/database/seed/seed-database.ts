@@ -4,8 +4,9 @@ import {
   seedFeatureNames,
   seedProperties,
 } from "@/repositories/database/seed/seed-data";
+import { seedImages } from "@/repositories/database/seed/seed-images";
 
-const { features, properties, propertyFeatures } = schema;
+const { features, properties, propertyFeatures, propertyImages } = schema;
 
 /**
  * Agrega los datos de desarrollo que falten. No modifica ni elimina
@@ -52,6 +53,21 @@ export async function seedDatabase(
 
     if (propertyFeatureValues.length > 0) {
       await transaction.insert(propertyFeatures).values(propertyFeatureValues);
+    }
+
+    // Solo completa las propiedades sin fotos: no se mezcla con las cargadas.
+    const propertiesWithImages = await transaction
+      .selectDistinct({ propertyId: propertyImages.propertyId })
+      .from(propertyImages);
+    const illustratedPropertyIds = new Set(
+      propertiesWithImages.map(({ propertyId }) => propertyId),
+    );
+    const missingImages = seedImages.filter(
+      ({ propertyId }) => !illustratedPropertyIds.has(propertyId),
+    );
+
+    if (missingImages.length > 0) {
+      await transaction.insert(propertyImages).values(missingImages);
     }
 
     return insertedProperties.length;

@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { getDatabase } from "@/repositories/database/client";
 import {
@@ -6,11 +6,13 @@ import {
   inquiries,
   properties,
   propertyFeatures,
+  propertyImages,
 } from "@/repositories/database/schema";
 import {
   seedFeatureNames,
   seedProperties,
 } from "@/repositories/database/seed/seed-data";
+import { seedImages } from "@/repositories/database/seed/seed-images";
 import { seedDatabase } from "@/repositories/database/seed/seed-database";
 
 class RollbackTestTransaction extends Error {}
@@ -33,8 +35,35 @@ describe("seedDatabase", () => {
         .update(properties)
         .set({ title: "Título editado" })
         .where(eq(properties.id, firstProperty.id));
+      // Simula una propiedad que perdió sus fotos y otra con una foto propia.
+      const [, secondProperty] = seedProperties;
+      await transaction
+        .delete(propertyImages)
+        .where(
+          inArray(propertyImages.propertyId, [
+            firstProperty.id,
+            secondProperty.id,
+          ]),
+        );
+      await transaction.insert(propertyImages).values({
+        propertyId: secondProperty.id,
+        url: "https://imagenes.example/propia",
+        publicId: "propia",
+        position: 0,
+        isPrimary: true,
+      });
 
       expect(await seedDatabase(transaction)).toBe(0);
+      const countImages = (propertyId: string) =>
+        transaction.$count(
+          propertyImages,
+          eq(propertyImages.propertyId, propertyId),
+        );
+      expect(await countImages(firstProperty.id)).toBe(
+        seedImages.filter(({ propertyId }) => propertyId === firstProperty.id)
+          .length,
+      );
+      expect(await countImages(secondProperty.id)).toBe(1);
       expect(await transaction.$count(properties)).toBe(seedProperties.length);
       expect(await transaction.$count(features)).toBe(seedFeatureNames.length);
       expect(await transaction.$count(propertyFeatures)).toBe(

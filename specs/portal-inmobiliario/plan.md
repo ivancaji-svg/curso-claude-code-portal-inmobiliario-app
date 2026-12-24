@@ -222,6 +222,10 @@ department
 sort
 ```
 
+`type` admite varios valores separados por comas: `type=HOUSE,APARTMENT`.
+
+`sort` admite `newest` (predeterminado), `price-asc`, `price-desc`, `area-asc` y `area-desc`. La superficie es la útil o, si no existe, la total; las propiedades sin superficie van al final.
+
 El filtrado y ordenamiento debe ejecutarse principalmente en PostgreSQL y no cargando todo el catálogo en el navegador.
 
 ## 10. Autenticación y autorización
@@ -266,6 +270,15 @@ Validar:
 - autorización.
 
 La eliminación debe mantener sincronizados Cloudinary y PostgreSQL.
+
+Hasta integrar la subida (Paso 26), el seed y la portada usan fotos de prueba enlazadas desde `images.unsplash.com`. Su `publicId` empieza con `seed/` y no existe en Cloudinary. Deben reemplazarse antes de publicar el portal.
+
+### Sistema visual
+
+- Los colores, las tipografías y los radios se definen una sola vez como variables en `apps/frontend/src/app/globals.css`, con variante clara y oscura.
+- Titulares y precios en Marcellus; el resto del texto en Figtree.
+- El color primario se reserva para las acciones y los enlaces.
+- La interfaz se revisa con el skill `web-design-guidelines`.
 
 ## 12. Google Maps
 

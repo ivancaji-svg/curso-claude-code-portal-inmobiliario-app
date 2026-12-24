@@ -1,41 +1,34 @@
+import { maximumSearchLength } from "@portal/shared/schemas/property-list-query";
 import Form from "next/form";
+import { InputField, SelectField } from "@/components/property/form-fields";
+import { operationOptions } from "@/components/landing/operation-options";
 
-const controlClassName =
-  "h-12 w-full rounded-md border border-border bg-background px-3 text-base";
-
+/** Lleva al catálogo con la búsqueda en los parámetros de la URL. */
 export function PropertySearchForm() {
   return (
     <Form
       action="/properties"
       role="search"
       aria-label="Buscar propiedades"
-      className="mt-8 grid max-w-3xl gap-4 rounded-lg border border-border bg-background p-4 sm:grid-cols-[10rem_1fr_auto] sm:items-end"
+      className="grid max-w-4xl gap-4 rounded-lg bg-background p-4 text-foreground shadow-2xl shadow-ink/40 md:p-5 sm:grid-cols-[12rem_1fr_auto] sm:items-end"
     >
-      <div>
-        <label htmlFor="operation" className="mb-1 block text-sm font-medium">
-          Quiero
-        </label>
-        <select id="operation" name="operation" className={controlClassName}>
-          <option value="SALE">Comprar</option>
-          <option value="RENT">Arrendar</option>
-        </select>
-      </div>
-      <div>
-        <label htmlFor="search" className="mb-1 block text-sm font-medium">
-          Ubicación o palabra clave
-        </label>
-        <input
-          id="search"
-          name="search"
-          type="search"
-          maxLength={100}
-          placeholder="Ej.: Miraflores"
-          className={controlClassName}
-        />
-      </div>
+      <SelectField
+        label="Quiero"
+        name="operation"
+        defaultValue="SALE"
+        options={operationOptions}
+      />
+      <InputField
+        label="Ubicación o palabra clave"
+        name="search"
+        type="search"
+        maxLength={maximumSearchLength}
+        autoComplete="off"
+        placeholder="Ej.: Miraflores…"
+      />
       <button
         type="submit"
-        className="h-12 rounded-md bg-primary px-6 font-medium text-primary-foreground hover:opacity-90"
+        className="h-11 rounded-md bg-primary px-8 font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
       >
         Buscar
       </button>

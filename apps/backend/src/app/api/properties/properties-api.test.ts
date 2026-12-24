@@ -50,6 +50,52 @@ describe("GET /api/properties", () => {
     });
   });
 
+  it("recorta la búsqueda e ignora la vacía", async () => {
+    vi.mocked(listPublishedProperties).mockResolvedValue([]);
+
+    await requestProperties("?search=%20Miraflores%20");
+    await requestProperties("?search=%20");
+
+    expect(listPublishedProperties).toHaveBeenNthCalledWith(1, {
+      search: "Miraflores",
+    });
+    expect(listPublishedProperties).toHaveBeenNthCalledWith(2, {
+      search: undefined,
+    });
+  });
+
+  it("convierte los filtros numéricos e ignora los vacíos", async () => {
+    vi.mocked(listPublishedProperties).mockResolvedValue([]);
+
+    await requestProperties(
+      "?operation=&type=HOUSE,APARTMENT&minPrice=&maxPrice=250000.5&bedrooms=3&minUsableArea=80&district=jesus-maria&sort=price-asc",
+    );
+
+    expect(listPublishedProperties).toHaveBeenCalledWith({
+      type: ["HOUSE", "APARTMENT"],
+      maxPrice: 250000.5,
+      bedrooms: 3,
+      minUsableArea: 80,
+      district: "jesus-maria",
+      sort: "price-asc",
+    });
+  });
+
+  it.each(["type=HOUSE,CASTILLO", "minPrice=-1", "maxPrice=abc", "bedrooms=1.5", "sort=precio"])(
+    "rechaza el filtro inválido %s",
+    async (queryString) => {
+      const response = await requestProperties(`?${queryString}`);
+
+      expect(response.status).toBe(400);
+    },
+  );
+
+  it("rechaza una búsqueda demasiado larga", async () => {
+    const response = await requestProperties(`?search=${"a".repeat(101)}`);
+
+    expect(response.status).toBe(400);
+  });
+
   it("responde 400 e indica los parámetros inválidos", async () => {
     const response = await requestProperties("?operation=OTRA&limit=0");
 

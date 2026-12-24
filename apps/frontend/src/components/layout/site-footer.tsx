@@ -3,19 +3,24 @@ import { mainNavigationLinks } from "@/components/layout/navigation-links";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 text-sm sm:px-6 md:flex-row md:items-center md:justify-between">
+    <footer className="on-dark bg-ink">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-14 sm:px-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="font-semibold">Portal Inmobiliario</p>
-          <p className="mt-1 text-muted-foreground">
+          <p className="font-display text-3xl" translate="no">
+            Portal Inmobiliario
+          </p>
+          <p className="mt-2 text-ink-muted">
             Propiedades en venta y arriendo en Perú.
           </p>
         </div>
         <nav aria-label="Pie de página">
-          <ul className="flex flex-wrap gap-x-6 gap-y-1">
+          <ul className="flex flex-wrap gap-x-8 gap-y-1">
             {mainNavigationLinks.map(({ label, href }) => (
               <li key={href}>
-                <Link href={href} className="inline-block py-2 hover:underline">
+                <Link
+                  href={href}
+                  className="inline-block py-2 underline-offset-4 hover:underline"
+                >
                   {label}
                 </Link>
               </li>

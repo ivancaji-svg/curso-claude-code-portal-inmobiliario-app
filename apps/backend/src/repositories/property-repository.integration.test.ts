@@ -249,6 +249,61 @@ describe("property-repository", () => {
       expect(await find({ type: ["HOUSE"], department: "Arequipa" })).toEqual([]);
     }));
 
+  it("ordena por fecha, precio y superficie", () =>
+    inTemporaryTransaction(async (database) => {
+      const createSortable = (
+        title: string,
+        year: number,
+        values: Partial<typeof properties.$inferInsert>,
+      ) =>
+        createProperty(database, {
+          title: `Zafiro ${title}`,
+          createdAt: new Date(`${year}-01-01T00:00:00Z`),
+          ...values,
+        });
+      await createSortable("casa", 2001, {
+        price: 300,
+        usableArea: 90,
+        totalArea: 900,
+      });
+      await createSortable("terreno", 2002, { price: 100, totalArea: 500 });
+      await createSortable("sin superficie", 2003, { price: 200 });
+      await createSortable("oficina", 2004, { price: 200, usableArea: 100 });
+      const findTitles = async (sort?: PropertyListQuery["sort"]) =>
+        (
+          await findPublishedProperties({ search: "zafiro", sort }, database)
+        ).map(({ title }) => title.replace("Zafiro ", ""));
+
+      const newestFirst = ["oficina", "sin superficie", "terreno", "casa"];
+      expect(await findTitles()).toEqual(newestFirst);
+      expect(await findTitles("newest")).toEqual(newestFirst);
+      // Con el mismo precio, primero la más reciente.
+      expect(await findTitles("price-asc")).toEqual([
+        "terreno",
+        "oficina",
+        "sin superficie",
+        "casa",
+      ]);
+      expect(await findTitles("price-desc")).toEqual([
+        "casa",
+        "oficina",
+        "sin superficie",
+        "terreno",
+      ]);
+      expect(await findTitles("area-asc")).toEqual([
+        "casa",
+        "oficina",
+        "terreno",
+        "sin superficie",
+      ]);
+      expect(await findTitles("area-desc")).toEqual([
+        "terreno",
+        "oficina",
+        "casa",
+        "sin superficie",
+      ]);
+    }));
+
   it("no obtiene el detalle de una propiedad sin publicar", () =>
     inTemporaryTransaction(async (database) => {
       const property = await createProperty(database, { isPublished: false });

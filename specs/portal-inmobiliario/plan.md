@@ -224,6 +224,8 @@ sort
 
 `type` admite varios valores separados por comas: `type=HOUSE,APARTMENT`.
 
+`sort` admite `newest` (predeterminado), `price-asc`, `price-desc`, `area-asc` y `area-desc`. La superficie es la útil o, si no existe, la total; las propiedades sin superficie van al final.
+
 El filtrado y ordenamiento debe ejecutarse principalmente en PostgreSQL y no cargando todo el catálogo en el navegador.
 
 ## 10. Autenticación y autorización

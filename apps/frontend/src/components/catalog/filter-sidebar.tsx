@@ -65,7 +65,7 @@ export function FilterSidebar({ form, children }: FilterSidebarProps) {
         </button>
         {activeFilterCount > 0 || form.values.search ? (
           <Link
-            href="/properties"
+            href={form.clearedUrl}
             scroll={false}
             className="py-2 font-medium text-primary underline-offset-4 hover:underline"
           >

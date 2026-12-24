@@ -12,7 +12,11 @@ import {
 } from "drizzle-orm";
 import { type Database, getDatabase } from "@/repositories/database/client";
 import { properties, propertyImages } from "@/repositories/database/schema";
-import type { PropertyListQuery } from "@portal/shared/schemas/property-list-query";
+import {
+  defaultPropertySortOrder,
+  type PropertyListQuery,
+  type PropertySortOrder,
+} from "@portal/shared/schemas/property-list-query";
 
 const primaryImageFirst = [
   desc(propertyImages.isPrimary),
@@ -73,6 +77,17 @@ function createFilterConditions(query: PropertyListQuery) {
   return conditions;
 }
 
+// Los terrenos solo tienen superficie total.
+const comparableArea = sql`coalesce(${properties.usableArea}, ${properties.totalArea})`;
+
+const sortExpressions: Record<PropertySortOrder, SQL[]> = {
+  newest: [],
+  "price-asc": [asc(properties.price)],
+  "price-desc": [desc(properties.price)],
+  "area-asc": [sql`${comparableArea} asc nulls last`],
+  "area-desc": [sql`${comparableArea} desc nulls last`],
+};
+
 export function findPublishedProperties(
   query: PropertyListQuery = {},
   database: Database = getDatabase(),
@@ -102,8 +117,12 @@ export function findPublishedProperties(
       ...createFilterConditions(query),
     ),
     limit: query.limit,
-    // El ID desempata para que el orden sea estable.
-    orderBy: [desc(properties.createdAt), asc(properties.id)],
+    // La fecha y el ID desempatan para que el orden sea estable.
+    orderBy: [
+      ...sortExpressions[query.sort ?? defaultPropertySortOrder],
+      desc(properties.createdAt),
+      asc(properties.id),
+    ],
   });
 }
 

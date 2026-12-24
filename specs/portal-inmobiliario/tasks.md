@@ -92,14 +92,14 @@
   - Permitir elegir varios tipos de propiedad.
   - Combinar casillas, botones de opción, lista desplegable y campos de texto.
 
-- [ ] **Paso 12 — Ordenamiento y estados**
+- [x] **Paso 12 — Ordenamiento y estados**
   - Más recientes.
   - Precio ascendente/descendente.
   - Superficie ascendente/descendente.
   - Loading, vacío y error.
   - Skeletons cuando aporten valor.
 
-- [ ] **Paso 13 — Detalle de propiedad**
+- [x] **Paso 13 — Detalle de propiedad**
   - Crear `/properties/{id}`.
   - Mostrar información completa.
   - Consumir exclusivamente API REST.

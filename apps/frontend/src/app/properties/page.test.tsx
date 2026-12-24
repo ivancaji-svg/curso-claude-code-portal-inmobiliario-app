@@ -134,6 +134,16 @@ describe("PropertiesPage", () => {
     ).toBeDefined();
   });
 
+  it("envía el orden a la API sin tratarlo como un filtro", async () => {
+    fetchMock.mockImplementation(async () => Response.json({ data: [] }));
+    renderCatalog("sort=price-desc");
+
+    expect(
+      await screen.findByText("No hay propiedades disponibles por el momento."),
+    ).toBeDefined();
+    expect(fetchMock).toHaveBeenCalledWith("/api/properties?sort=price-desc");
+  });
+
   it("informa cuando no hay propiedades", async () => {
     fetchMock.mockImplementation(async () => Response.json({ data: [] }));
     renderCatalog();

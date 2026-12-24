@@ -1,11 +1,14 @@
 import type { PropertySummary } from "@portal/shared/types/property";
 import { PropertyGrid } from "@/components/property/property-grid";
+import { PropertyGridSkeleton } from "@/components/property/property-grid-skeleton";
 
 type PropertyResultsProps = {
   /** Sin definir mientras se cargan. */
   properties: PropertySummary[] | undefined;
   hasError: boolean;
   emptyMessage: string;
+  /** Cantidad de tarjetas que se reservan durante la carga. */
+  skeletonCount: number;
   onRetry: () => void;
 };
 
@@ -14,13 +17,16 @@ export function PropertyResults({
   properties,
   hasError,
   emptyMessage,
+  skeletonCount,
   onRetry,
 }: PropertyResultsProps) {
   if (properties) {
     return properties.length > 0 ? (
       <PropertyGrid properties={properties} />
     ) : (
-      <p className="text-muted-foreground">{emptyMessage}</p>
+      <p className="rounded-lg border border-dashed border-border px-4 py-12 text-center text-muted-foreground">
+        {emptyMessage}
+      </p>
     );
   }
 
@@ -39,9 +45,5 @@ export function PropertyResults({
     );
   }
 
-  return (
-    <p role="status" className="min-h-40 text-muted-foreground">
-      Cargando propiedades…
-    </p>
-  );
+  return <PropertyGridSkeleton count={skeletonCount} />;
 }

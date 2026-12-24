@@ -3,6 +3,16 @@ import { operationTypes, propertyTypes } from "../types/domain";
 
 export const maximumSearchLength = 100;
 
+export const propertySortOrders = [
+  "newest",
+  "price-asc",
+  "price-desc",
+  "area-asc",
+  "area-desc",
+] as const;
+export type PropertySortOrder = (typeof propertySortOrders)[number];
+export const defaultPropertySortOrder: PropertySortOrder = "newest";
+
 /** Un parámetro ausente o en blanco equivale a no filtrar. */
 function optionalParameter<Schema extends z.ZodType>(schema: Schema) {
   return z
@@ -34,7 +44,7 @@ const text = z.string().max(maximumSearchLength);
 const amount = z.coerce.number().min(0).max(999_999_999_999);
 const roomCount = z.coerce.number().int().min(0).max(100);
 
-/** Filtros del catálogo, representados en la URL con los mismos nombres. */
+/** Filtros y orden del catálogo, representados en la URL con los mismos nombres. */
 export const propertyFilterSchema = z.object({
   search: optionalParameter(text),
   operation: optionalParameter(z.enum(operationTypes)),
@@ -48,6 +58,7 @@ export const propertyFilterSchema = z.object({
   district: optionalParameter(text),
   province: optionalParameter(text),
   department: optionalParameter(text),
+  sort: optionalParameter(z.enum(propertySortOrders)),
 });
 
 export type PropertyFilters = z.output<typeof propertyFilterSchema>;

@@ -45,6 +45,7 @@ export function PropertySection({
         properties={properties}
         hasError={Boolean(error)}
         emptyMessage="Aún no hay propiedades disponibles en esta sección."
+        skeletonCount={query.limit ?? 3}
         onRetry={() => mutate()}
       />
     </section>

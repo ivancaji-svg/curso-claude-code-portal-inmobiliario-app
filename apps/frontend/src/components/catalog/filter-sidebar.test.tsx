@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CatalogSearchForm } from "@/components/catalog/catalog-search-form";
 import { FilterSidebar } from "@/components/catalog/filter-sidebar";
+import { SortSelect } from "@/components/catalog/sort-select";
 import { usePropertyFilterForm } from "@/hooks/use-property-filter-form";
 
 const router = vi.hoisted(() => ({ push: vi.fn() }));
@@ -14,7 +15,9 @@ function TestCatalog({ filters }: { filters: PropertyFilters }) {
   return (
     <>
       <CatalogSearchForm form={form} />
-      <FilterSidebar form={form}>Resultados</FilterSidebar>
+      <FilterSidebar form={form}>
+        <SortSelect value={form.values.sort} onChange={form.changeSort} />
+      </FilterSidebar>
     </>
   );
 }
@@ -25,6 +28,12 @@ function getGroup(name: string) {
 
 function changeField(label: string, value: string) {
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
+}
+
+function getSortSelect() {
+  return screen.getByRole<HTMLSelectElement>("combobox", {
+    name: "Ordenar por",
+  });
 }
 
 function submitFilters() {
@@ -94,6 +103,36 @@ describe("filtros del catálogo", () => {
 
     expect(screen.queryByRole("alert")).toBeNull();
     expectNavigation("/properties?minPrice=900&maxPrice=900");
+  });
+
+  it("ordena sin contar el orden como filtro y lo conserva al limpiar", () => {
+    const { rerender } = render(<TestCatalog filters={{ type: ["LAND"] }} />);
+    expect(getSortSelect().value).toBe("newest");
+
+    fireEvent.change(getSortSelect(), { target: { value: "price-asc" } });
+    expectNavigation("/properties?type=LAND&sort=price-asc");
+
+    rerender(<TestCatalog filters={{ type: ["LAND"], sort: "price-asc" }} />);
+    expect(getSortSelect().value).toBe("price-asc");
+    expect(
+      screen.getByRole("button", { name: "Ocultar filtros (1)" }),
+    ).toBeDefined();
+    expect(
+      screen.getByRole("link", { name: "Limpiar todo" }).getAttribute("href"),
+    ).toBe("/properties?sort=price-asc");
+
+    router.push.mockReset();
+    fireEvent.change(getSortSelect(), { target: { value: "newest" } });
+    expectNavigation("/properties?type=LAND");
+  });
+
+  it("ordena aunque haya un rango de precio sin corregir", () => {
+    render(<TestCatalog filters={{ maxPrice: 900 }} />);
+    changeField("Mínimo", "1000");
+
+    fireEvent.change(getSortSelect(), { target: { value: "area-desc" } });
+
+    expectNavigation("/properties?maxPrice=900&sort=area-desc");
   });
 
   it("adopta los filtros nuevos de la URL sin perder el foco", () => {

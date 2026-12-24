@@ -5,6 +5,7 @@ import type { OperationType } from "@portal/shared/types/domain";
 import { useSearchParams } from "next/navigation";
 import { CatalogSearchForm } from "@/components/catalog/catalog-search-form";
 import { FilterSidebar } from "@/components/catalog/filter-sidebar";
+import { SortSelect } from "@/components/catalog/sort-select";
 import { PropertyResults } from "@/components/property/property-results";
 import { useProperties } from "@/hooks/use-properties";
 import { usePropertyFilterForm } from "@/hooks/use-property-filter-form";
@@ -21,9 +22,7 @@ function describeResultCount(count: number, search: string | undefined) {
   return search ? `${total} para “${search}”` : total;
 }
 
-function describeEmptyResult({ search, ...filters }: PropertyFilters) {
-  const hasFilters = Object.keys(filters).length > 0;
-
+function describeEmptyResult({ search }: PropertyFilters, hasFilters: boolean) {
   if (!search && !hasFilters) {
     return "No hay propiedades disponibles por el momento.";
   }
@@ -54,12 +53,15 @@ export function PropertyCatalog() {
       </h1>
       <CatalogSearchForm form={form} />
       <FilterSidebar form={form}>
-        <div aria-live="polite">
-          {properties?.length ? (
-            <h2 className="mb-4 text-muted-foreground">
-              {describeResultCount(properties.length, filters.search)}
-            </h2>
-          ) : null}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div aria-live="polite">
+            {properties?.length ? (
+              <h2 className="text-muted-foreground">
+                {describeResultCount(properties.length, filters.search)}
+              </h2>
+            ) : null}
+          </div>
+          <SortSelect value={form.values.sort} onChange={form.changeSort} />
         </div>
         <div
           aria-busy={isLoading}
@@ -68,7 +70,11 @@ export function PropertyCatalog() {
           <PropertyResults
             properties={properties}
             hasError={Boolean(error)}
-            emptyMessage={describeEmptyResult(filters)}
+            emptyMessage={describeEmptyResult(
+              filters,
+              form.activeFilterCount > 0,
+            )}
+            skeletonCount={6}
             onRetry={() => mutate()}
           />
         </div>

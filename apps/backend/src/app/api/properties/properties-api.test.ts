@@ -68,7 +68,7 @@ describe("GET /api/properties", () => {
     vi.mocked(listPublishedProperties).mockResolvedValue([]);
 
     await requestProperties(
-      "?operation=&type=HOUSE,APARTMENT&minPrice=&maxPrice=250000.5&bedrooms=3&minUsableArea=80&district=jesus-maria",
+      "?operation=&type=HOUSE,APARTMENT&minPrice=&maxPrice=250000.5&bedrooms=3&minUsableArea=80&district=jesus-maria&sort=price-asc",
     );
 
     expect(listPublishedProperties).toHaveBeenCalledWith({
@@ -77,10 +77,11 @@ describe("GET /api/properties", () => {
       bedrooms: 3,
       minUsableArea: 80,
       district: "jesus-maria",
+      sort: "price-asc",
     });
   });
 
-  it.each(["type=HOUSE,CASTILLO", "minPrice=-1", "maxPrice=abc", "bedrooms=1.5"])(
+  it.each(["type=HOUSE,CASTILLO", "minPrice=-1", "maxPrice=abc", "bedrooms=1.5", "sort=precio"])(
     "rechaza el filtro inválido %s",
     async (queryString) => {
       const response = await requestProperties(`?${queryString}`);

@@ -4,7 +4,11 @@ const areaFormatter = new Intl.NumberFormat("es-PE", {
   maximumFractionDigits: 2,
 });
 
-function formatCount(count: number, singular: string, plural: string) {
+export function formatArea(area: number): string {
+  return `${areaFormatter.format(area)} m²`;
+}
+
+export function formatCount(count: number, singular: string, plural: string) {
   return `${count} ${count === 1 ? singular : plural}`;
 }
 
@@ -28,9 +32,9 @@ export function getPropertyHighlights({
   }
   // Los terrenos no tienen superficie útil: se muestra la total.
   if (usableArea !== null) {
-    highlights.push(`${areaFormatter.format(usableArea)} m² útiles`);
+    highlights.push(`${formatArea(usableArea)} útiles`);
   } else if (totalArea !== null) {
-    highlights.push(`${areaFormatter.format(totalArea)} m² totales`);
+    highlights.push(`${formatArea(totalArea)} totales`);
   }
 
   return highlights;

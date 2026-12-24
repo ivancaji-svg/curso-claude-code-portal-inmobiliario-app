@@ -4,24 +4,24 @@
 
 ## Fase 1 — Fundamentos
 
-- [ ] **Paso 1 — Crear proyecto Next.js**
+- [x] **Paso 1 — Crear proyecto Next.js**
   - Crear proyecto con React y TypeScript.
   - Configurar estructura básica.
   - Crear `.env.example`.
   - Validar servidor de desarrollo y build.
 
-- [ ] **Paso 2 — Layout y navegación**
+- [x] **Paso 2 — Layout y navegación**
   - Crear header, navegación, footer y layout.
   - Agregar diseño responsive base.
   - Navegación: Inicio, Propiedades, Comprar, Arrendar, Ingresar.
 
-- [ ] **Paso 3 — Configurar PostgreSQL**
+- [x] **Paso 3 — Configurar PostgreSQL**
   - Configurar PostgreSQL.
   - Seleccionar y configurar ORM.
   - Configurar migraciones.
   - Validar conexión.
 
-- [ ] **Paso 4 — Crear modelo de dominio**
+- [x] **Paso 4 — Crear modelo de dominio**
   - User.
   - Property.
   - PropertyImage.
@@ -31,25 +31,36 @@
   - Crear relaciones y constraints.
   - Ejecutar migraciones.
 
-- [ ] **Paso 5 — Crear seed**
+- [x] **Paso 5 — Crear seed**
   - Propiedades realistas de venta y arriendo.
   - Casas, departamentos, terrenos y oficinas.
-  - Diferentes comunas, precios y características.
+  - Diferentes distritos, precios y características.
 
 ## Fase 2 — Portal público
 
-- [ ] **Paso 6 — API REST pública de propiedades**
+- [x] **Paso 6 — API REST pública de propiedades**
   - `GET /api/properties`.
   - `GET /api/properties/{id}`.
   - Mostrar públicamente solo propiedades publicadas.
   - Separar API, servicios y persistencia.
 
-- [ ] **Paso 7 — Landing page**
+- [x] **Paso 7 — Landing page**
   - Hero.
   - Buscador.
   - Propiedades destacadas.
   - Secciones comprar y arrendar.
   - Llamadas a la acción.
+
+- [x] **Paso 7.1 — Reestructurar a monorepo**
+  - Configurar npm workspaces.
+  - Mover la interfaz a `apps/frontend`.
+  - Mover API, servicios, persistencia, migraciones y seed a `apps/backend`.
+  - Mover tipos y esquemas del contrato REST a `packages/shared`.
+  - Reenviar `/api/**` del frontend al backend.
+  - Separar las variables de entorno por aplicación.
+  - Impedir importaciones entre frontend y backend.
+  - Actualizar comandos y documentación.
+  - Validar que la landing y la API funcionan igual que antes.
 
 - [ ] **Paso 8 — PropertyCard y grid responsive**
   - Crear componente reutilizable.
@@ -63,7 +74,7 @@
 
 - [ ] **Paso 10 — Búsqueda**
   - Búsqueda textual.
-  - Título, comuna, ciudad, región y descripción.
+  - Título, distrito, provincia, departamento y descripción.
   - Reflejar búsqueda en query parameters.
 
 - [ ] **Paso 11 — Filtros**
@@ -73,7 +84,7 @@
   - Dormitorios.
   - Baños.
   - Superficie mínima.
-  - Comuna/ciudad/región.
+  - Distrito/provincia/departamento.
   - Permitir filtros combinados.
 
 - [ ] **Paso 12 — Ordenamiento y estados**
@@ -95,7 +106,7 @@
   - Responsive.
 
 - [ ] **Paso 15 — Google Maps**
-  - Construir ubicación desde dirección, comuna, ciudad y región.
+  - Construir ubicación desde dirección, distrito, provincia y departamento.
   - Integrar Google Maps.
   - No solicitar latitud/longitud manual.
 
@@ -166,7 +177,7 @@
   - Superficie útil/total.
   - Dormitorios, baños y estacionamientos.
   - Antigüedad.
-  - Dirección, comuna, ciudad y región.
+  - Dirección, distrito, provincia y departamento.
   - Características.
   - Publicada/destacada.
   - No agregar latitud/longitud manual.

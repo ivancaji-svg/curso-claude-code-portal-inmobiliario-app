@@ -29,6 +29,7 @@ La especificación es la fuente de verdad del proyecto.
 - Utiliza PostgreSQL como única base de datos de la aplicación.
 - Utiliza API REST mediante Route Handlers de Next.js.
 - No utilices Server Actions.
+- Respeta el monorepo: interfaz en `apps/frontend`, API y persistencia en `apps/backend`, contrato REST en `packages/shared`. Frontend y backend no se importan entre sí.
 - Los componentes del frontend no deben acceder directamente a la base de datos.
 - Mantén separadas las responsabilidades de API, lógica de negocio y persistencia.
 - Utiliza Cloudinary para las imágenes de las propiedades.
@@ -67,8 +68,12 @@ Una tarea solo está terminada cuando:
 ## Comandos de Construcción y Pruebas
 - Instalar dependencias: `npm install`
 - Ejecutar pruebas: `npm test`
+- Ejecutar pruebas de integración (requiere PostgreSQL): `npm run test:integration`
+- Compilar ambas aplicaciones: `npm run build`
 - Ejecutar linter: `npm run lint`
-- Servidor de desarrollo: `npm run dev`
+- Servidor de desarrollo (frontend en 3000 y backend en 3001): `npm run dev`
+- Migraciones: `npm run db:generate` y `npm run db:migrate`
+- Datos de desarrollo: `npm run db:seed`
 
 ## Estilo de Código y Arquitectura
 - Seguir los principios de Arquitectura Limpia (Clean Architecture).

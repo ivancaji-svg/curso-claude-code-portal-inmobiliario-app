@@ -2,15 +2,16 @@
 
 ## 1. Arquitectura
 
-Next.js se utilizará como framework full stack manteniendo una arquitectura REST clara.
+Monorepo con dos aplicaciones Next.js independientes, frontend y backend, que se comunican solo mediante REST.
 
 ```text
-Next.js + React
-      │
-    fetch()
-      │
+Navegador
+      │  /api/** (mismo origen)
       ▼
-API REST /api/**
+apps/frontend   Next.js + React
+      │  rewrite hacia BACKEND_URL
+      ▼
+apps/backend    Next.js, Route Handlers /api/**
       │
       ▼
 Capa de servicios
@@ -21,6 +22,8 @@ Repositorio / ORM
       ▼
 PostgreSQL
 ```
+
+El navegador solo conoce el dominio del frontend, que reenvía `/api/**` al backend. Así no se necesita CORS y la cookie de sesión pertenece al mismo origen.
 
 Integraciones externas:
 
@@ -49,25 +52,36 @@ Web3Forms   → contacto
 - No exigir latitud/longitud en el formulario ADMIN.
 - No implementar funcionalidades especulativas fuera de `spec.md`.
 
-## 4. Estructura sugerida
+## 4. Estructura
 
 ```text
-src/
-├── app/
-│   ├── api/
-│   ├── admin/
-│   ├── account/
-│   ├── properties/
-│   └── ...
-├── components/
-├── services/
-├── repositories/
-├── lib/
-├── types/
-└── ...
+apps/
+├── frontend/            Interfaz (puerto 3000)
+│   └── src/
+│       ├── app/         páginas: /, properties, account, admin
+│       ├── components/
+│       ├── hooks/
+│       └── lib/
+└── backend/             API REST (puerto 3001)
+    ├── drizzle/         migraciones
+    ├── scripts/         seed
+    └── src/
+        ├── app/api/
+        ├── services/
+        ├── repositories/
+        └── lib/
+packages/
+└── shared/              tipos y esquemas Zod del contrato REST
 ```
 
-Adaptar cuando las convenciones actuales de Next.js lo justifiquen sin romper la separación de responsabilidades.
+Reglas:
+
+- npm workspaces, con un único `package-lock.json` en la raíz;
+- `frontend` y `backend` no se importan entre sí: solo pueden importar `shared`;
+- `shared` no contiene acceso a datos, secretos ni componentes;
+- `frontend` no depende de `pg` ni de Drizzle, y no recibe `DATABASE_URL`;
+- `backend` no contiene páginas de interfaz;
+- la autorización se comprueba siempre en `backend`.
 
 ## 5. Modelo de datos
 
@@ -202,9 +216,9 @@ maxPrice
 bedrooms
 bathrooms
 minUsableArea
-commune
-city
-region
+district
+province
+department
 sort
 ```
 
@@ -258,9 +272,9 @@ La eliminación debe mantener sincronizados Cloudinary y PostgreSQL.
 Construir la ubicación utilizando:
 
 - dirección;
-- comuna;
-- ciudad;
-- región;
+- distrito;
+- provincia;
+- departamento;
 - país.
 
 No solicitar coordenadas manuales.
@@ -312,7 +326,10 @@ Utilizar variables de entorno para:
 - configuración Google Maps;
 - clave Web3Forms.
 
-Crear `.env.example` sin secretos reales.
+Cada aplicación tiene su propio `.env.example`, sin secretos reales:
+
+- `apps/backend`: PostgreSQL, autenticación, Cloudinary y Web3Forms;
+- `apps/frontend`: `BACKEND_URL` y Google Maps.
 
 ## 16. Validación
 

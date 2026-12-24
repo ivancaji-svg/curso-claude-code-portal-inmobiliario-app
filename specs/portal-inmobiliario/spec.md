@@ -4,6 +4,7 @@
 
 Construir un portal inmobiliario full stack orientado inicialmente al mercado Peruano.
 
+
 Los visitantes podrán descubrir propiedades en venta o arriendo, buscarlas y filtrarlas, consultar su información completa, visualizar fotografías y una ubicación aproximada en el mapa, y solicitar información sobre una propiedad.
 
 Los usuarios registrados podrán guardar propiedades de interés y consultar las propiedades por las cuales han realizado solicitudes.
@@ -75,9 +76,9 @@ Cada propiedad debe soportar como mínimo:
 - número de estacionamientos;
 - antigüedad;
 - dirección;
-- comuna;
-- ciudad;
-- región;
+- distrito;
+- provincia;
+- departamento;
 - estado de publicación;
 - indicador de propiedad destacada;
 - fecha de creación;
@@ -117,7 +118,7 @@ Ejemplos:
 
 - piscina;
 - gimnasio;
-- quincho;
+- zona de parrillas;
 - lavandería;
 - jardín;
 - terraza;
@@ -164,23 +165,23 @@ El administrador no debe ingresar latitud ni longitud manualmente.
 El formulario utiliza:
 
 - dirección;
-- comuna;
-- ciudad;
-- región.
+- distrito;
+- provincia;
+- departamento.
 
 Ejemplo:
 
 ```text
-Av. Apoquindo 3000
-Las Condes
-Santiago
-Región Metropolitana
+Av. José Larco 345
+Miraflores
+Lima
+Lima
 ```
 
 La aplicación construirá una dirección completa utilizable por Google Maps.
 
 ```text
-Av. Apoquindo 3000, Las Condes, Santiago, Región Metropolitana, Chile
+Av. José Larco 345, Miraflores, Lima, Lima, Perú
 ```
 
 La ubicación mostrada públicamente puede ser aproximada cuando corresponda.
@@ -229,7 +230,7 @@ Cada tarjeta mostrará, cuando corresponda:
 - precio;
 - operación;
 - tipo;
-- comuna o ubicación;
+- distrito o ubicación;
 - dormitorios;
 - baños;
 - superficie útil.
@@ -241,15 +242,15 @@ Cada tarjeta mostrará, cuando corresponda:
 Permitir búsqueda textual sobre información relevante:
 
 - título;
-- comuna;
-- ciudad;
-- región;
+- distrito;
+- provincia;
+- departamento;
 - descripción.
 
 La búsqueda debe quedar representada mediante parámetros de consulta.
 
 ```text
-/properties?search=providencia
+/properties?search=miraflores
 ```
 
 ---
@@ -265,14 +266,14 @@ Permitir combinar:
 - dormitorios;
 - baños;
 - superficie útil mínima;
-- comuna;
-- ciudad;
-- región.
+- distrito;
+- provincia;
+- departamento.
 
 Los filtros deben representarse en la URL.
 
 ```text
-/properties?operation=SALE&commune=las-condes&bedrooms=3
+/properties?operation=SALE&district=miraflores&bedrooms=3
 ```
 
 ---
@@ -429,9 +430,9 @@ Formulario:
 - estacionamientos;
 - antigüedad;
 - dirección;
-- comuna;
-- ciudad;
-- región;
+- distrito;
+- provincia;
+- departamento;
 - características;
 - publicada;
 - destacada.

@@ -1,0 +1,20 @@
+name: portal-inmobiliario
+
+services:
+  pgadmin:
+    image: dpage/pgadmin4:9.20
+    container_name: pgadmin
+    restart: always
+    env_file:
+      - .env.pgadmin
+    ports:
+      # Solo accesible desde este equipo.
+      - "127.0.0.1:5050:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+      - ./docker/pgadmin/servers.json:/pgadmin4/servers.json:ro
+
+volumes:
+  pgadmin-data:

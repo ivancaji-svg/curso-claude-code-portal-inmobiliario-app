@@ -1,6 +1,8 @@
 import type { PropertyDetail as PropertyDetailData } from "@portal/shared/types/property";
 import { PropertyGallery } from "@/components/property/property-gallery";
+import { PropertyMap } from "@/components/property/property-map";
 import { formatPrice } from "@/lib/format-price";
+import { buildFullAddress } from "@/lib/google-maps";
 import { getPropertyFacts } from "@/lib/property-facts";
 import { operationLabels, propertyTypeLabels } from "@/lib/property-labels";
 
@@ -58,6 +60,7 @@ export function PropertyDetail({ property }: PropertyDetailProps) {
               <br />
               {property.district}, {property.province}, {property.department}
             </address>
+            <PropertyMap fullAddress={buildFullAddress(property)} />
           </section>
         </div>
         <section className="on-dark self-start rounded-lg bg-ink p-6 lg:sticky lg:top-28 lg:p-8">

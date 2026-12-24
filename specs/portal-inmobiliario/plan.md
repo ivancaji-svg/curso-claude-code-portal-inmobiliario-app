@@ -292,6 +292,15 @@ Construir la ubicación utilizando:
 
 No solicitar coordenadas manuales.
 
+Usar Maps JavaScript API, que funciona con la Demo Key de Google durante el desarrollo:
+
+- `Place.searchByText` (Places API New) ubica la dirección escrita y el mapa marca un área, porque la ubicación puede ser aproximada;
+- el mapa se carga solo cuando está por verse en pantalla, para no gastar la cuota;
+- el servidor lee `GOOGLE_MAPS_API_KEY` y la entrega a la página, así que la clave debe restringirse por dominio y por API en Google Cloud;
+- sin clave, o si Google falla, se muestra un aviso y un enlace a Google Maps.
+
+La Demo Key no sirve para producción: antes de publicar debe reemplazarse por una clave con facturación.
+
 Si posteriormente se requiere geocodificación interna, debe ser transparente para ADMIN y no modificar los campos obligatorios del formulario.
 
 ## 13. Web3Forms

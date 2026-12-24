@@ -1,24 +1,104 @@
-import { type ComponentProps, useId } from "react";
+import { type ComponentProps, type ReactNode, useId } from "react";
 
-const controlClassName =
-  "h-11 w-full rounded-md border border-border bg-background px-3 text-base text-foreground transition-colors hover:border-muted-foreground";
+const controlBaseClassName =
+  "w-full rounded-md border border-border bg-background px-3 text-base text-foreground transition-colors hover:border-muted-foreground aria-invalid:border-primary";
+const controlClassName = `h-11 ${controlBaseClassName}`;
 
-type InputFieldProps = Omit<
-  ComponentProps<"input">,
-  "id" | "className"
-> & { label: string };
+type FieldFrameProps = {
+  controlId: string;
+  errorId: string;
+  label: string;
+  errorMessage?: string;
+  children: ReactNode;
+};
 
-// useId evita ID repetidos: Next.js puede conservar oculta la página anterior.
-export function InputField({ label, ...inputProps }: InputFieldProps) {
-  const inputId = useId();
-
+function FieldFrame({
+  controlId,
+  errorId,
+  label,
+  errorMessage,
+  children,
+}: FieldFrameProps) {
   return (
     <div>
-      <label htmlFor={inputId} className="mb-1 block text-sm font-medium">
+      <label htmlFor={controlId} className="mb-1 block text-sm font-medium">
         {label}
       </label>
-      <input {...inputProps} id={inputId} className={controlClassName} />
+      {children}
+      {errorMessage ? (
+        <p id={errorId} className="mt-1.5 text-sm font-medium text-primary">
+          {errorMessage}
+        </p>
+      ) : null}
     </div>
+  );
+}
+
+/** Vincula el mensaje de error con su control para los lectores de pantalla. */
+function getErrorProps(errorId: string, errorMessage: string | undefined) {
+  return errorMessage
+    ? { "aria-invalid": true, "aria-describedby": errorId }
+    : {};
+}
+
+type InputFieldProps = Omit<ComponentProps<"input">, "id" | "className"> & {
+  label: string;
+  errorMessage?: string;
+};
+
+// useId evita ID repetidos: Next.js puede conservar oculta la página anterior.
+export function InputField({
+  label,
+  errorMessage,
+  ...inputProps
+}: InputFieldProps) {
+  const inputId = useId();
+  const errorId = useId();
+
+  return (
+    <FieldFrame
+      controlId={inputId}
+      errorId={errorId}
+      label={label}
+      errorMessage={errorMessage}
+    >
+      <input
+        {...inputProps}
+        {...getErrorProps(errorId, errorMessage)}
+        id={inputId}
+        className={controlClassName}
+      />
+    </FieldFrame>
+  );
+}
+
+type TextAreaFieldProps = Omit<
+  ComponentProps<"textarea">,
+  "id" | "className"
+> & { label: string; errorMessage?: string };
+
+export function TextAreaField({
+  label,
+  errorMessage,
+  ...textAreaProps
+}: TextAreaFieldProps) {
+  const textAreaId = useId();
+  const errorId = useId();
+
+  return (
+    <FieldFrame
+      controlId={textAreaId}
+      errorId={errorId}
+      label={label}
+      errorMessage={errorMessage}
+    >
+      <textarea
+        {...textAreaProps}
+        {...getErrorProps(errorId, errorMessage)}
+        id={textAreaId}
+        className={`block py-2.5 ${controlBaseClassName}`}
+      />
+    </FieldFrame>
   );
 }
 

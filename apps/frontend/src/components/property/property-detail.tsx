@@ -1,4 +1,5 @@
 import type { PropertyDetail as PropertyDetailData } from "@portal/shared/types/property";
+import { PropertyContact } from "@/components/property/property-contact";
 import { PropertyGallery } from "@/components/property/property-gallery";
 import { PropertyMap } from "@/components/property/property-map";
 import { formatPrice } from "@/lib/format-price";
@@ -12,6 +13,8 @@ type PropertyDetailProps = { property: PropertyDetailData };
 
 export function PropertyDetail({ property }: PropertyDetailProps) {
   const { images, features } = property;
+  // Incluye el ID: Next.js puede conservar oculto el detalle anterior.
+  const contactSectionId = `contacto-${property.id}`;
 
   return (
     <article>
@@ -62,6 +65,10 @@ export function PropertyDetail({ property }: PropertyDetailProps) {
             </address>
             <PropertyMap fullAddress={buildFullAddress(property)} />
           </section>
+          <section id={contactSectionId}>
+            <h2 className={headingClassName}>Solicitar información</h2>
+            <PropertyContact property={property} />
+          </section>
         </div>
         <section className="on-dark self-start rounded-lg bg-ink p-6 lg:sticky lg:top-28 lg:p-8">
           <h2 className="font-display text-2xl">Datos del inmueble</h2>
@@ -73,6 +80,12 @@ export function PropertyDetail({ property }: PropertyDetailProps) {
               </div>
             ))}
           </dl>
+          <a
+            href={`#${contactSectionId}`}
+            className="mt-6 block rounded-md bg-ink-foreground px-5 py-3 text-center font-medium text-ink transition-colors hover:bg-ink-muted"
+          >
+            Solicitar información
+          </a>
         </section>
       </div>
     </article>

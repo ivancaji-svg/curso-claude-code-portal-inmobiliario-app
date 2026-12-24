@@ -310,9 +310,13 @@ Flujo:
 1. validar datos;
 2. identificar propiedad;
 3. identificar usuario autenticado cuando exista;
-4. persistir consulta;
+4. persistir consulta mediante la API REST (Paso 21);
 5. enviar mediante Web3Forms;
-6. devolver una respuesta REST consistente.
+6. informar el resultado.
+
+Web3Forms solo admite envíos desde el navegador en su plan gratuito: desde un servidor exige un plan de pago y autorizar su IP. Por eso el frontend hace el envío. Su clave de acceso es pública por diseño y no es un secreto: solo permite enviar mensajes a su dueño.
+
+La validación usa el mismo esquema Zod de `packages/shared` en el formulario y, desde el Paso 21, en la API.
 
 Definir un comportamiento claro ante fallos para evitar perder silenciosamente una consulta.
 
@@ -350,8 +354,8 @@ Utilizar variables de entorno para:
 
 Cada aplicación tiene su propio `.env.example`, sin secretos reales:
 
-- `apps/backend`: PostgreSQL, autenticación, Cloudinary y Web3Forms;
-- `apps/frontend`: `BACKEND_URL` y Google Maps.
+- `apps/backend`: PostgreSQL, autenticación y Cloudinary;
+- `apps/frontend`: `BACKEND_URL`, Google Maps y Web3Forms.
 
 ## 16. Validación
 

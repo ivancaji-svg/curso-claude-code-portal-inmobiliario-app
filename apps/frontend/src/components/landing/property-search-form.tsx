@@ -10,7 +10,7 @@ export function PropertySearchForm() {
       action="/properties"
       role="search"
       aria-label="Buscar propiedades"
-      className="grid max-w-3xl gap-4 rounded-lg border border-border bg-background p-4 sm:grid-cols-[12rem_1fr_auto] sm:items-end"
+      className="grid max-w-4xl gap-4 rounded-lg bg-background p-4 text-foreground shadow-2xl shadow-ink/40 md:p-5 sm:grid-cols-[12rem_1fr_auto] sm:items-end"
     >
       <SelectField
         label="Quiero"
@@ -23,11 +23,12 @@ export function PropertySearchForm() {
         name="search"
         type="search"
         maxLength={maximumSearchLength}
-        placeholder="Ej.: Miraflores"
+        autoComplete="off"
+        placeholder="Ej.: Miraflores…"
       />
       <button
         type="submit"
-        className="h-11 rounded-md bg-primary px-6 font-medium text-primary-foreground hover:opacity-90"
+        className="h-11 rounded-md bg-primary px-8 font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
       >
         Buscar
       </button>

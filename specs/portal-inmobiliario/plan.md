@@ -271,6 +271,15 @@ Validar:
 
 La eliminación debe mantener sincronizados Cloudinary y PostgreSQL.
 
+Hasta integrar la subida (Paso 26), el seed y la portada usan fotos de prueba enlazadas desde `images.unsplash.com`. Su `publicId` empieza con `seed/` y no existe en Cloudinary. Deben reemplazarse antes de publicar el portal.
+
+### Sistema visual
+
+- Los colores, las tipografías y los radios se definen una sola vez como variables en `apps/frontend/src/app/globals.css`, con variante clara y oscura.
+- Titulares y precios en Marcellus; el resto del texto en Figtree.
+- El color primario se reserva para las acciones y los enlaces.
+- La interfaz se revisa con el skill `web-design-guidelines`.
+
 ## 12. Google Maps
 
 Construir la ubicación utilizando:

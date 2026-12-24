@@ -1,13 +1,20 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --background: #ffffff;
-  --foreground: #171717;
-  --muted: #f1f5f4;
-  --muted-foreground: #52605d;
-  --border: #dbe3e1;
-  --primary: #115e59;
+  --foreground: #12262b;
+  --muted: #eef3f3;
+  --muted-foreground: #4e6267;
+  --border: #d5dfe0;
+  /* Buganvilia, como las que cubren los muros de Barranco. */
+  --primary: #a8184f;
+  --primary-hover: #8a1140;
   --primary-foreground: #ffffff;
+  /* Azul profundo del Pacífico. Igual en ambos temas. */
+  --ink: #0c2830;
+  --ink-foreground: #f1f6f6;
+  --ink-muted: #a9bfc4;
 }
 
 @theme inline {
@@ -17,27 +24,70 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-marcellus);
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --animate-settle: settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes settle {
+    from {
+      transform: scale(1.08);
+    }
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --muted: #1b2322;
-    --muted-foreground: #a3b1ae;
-    --border: #2a3533;
-    --primary: #5eead4;
-    --primary-foreground: #0a0a0a;
+    color-scheme: dark;
+    --background: #0a1c21;
+    --foreground: #e8f0f1;
+    --muted: #122b32;
+    --muted-foreground: #a3b8bc;
+    --border: #26434b;
+    --primary: #f47ba6;
+    --primary-hover: #f99dbd;
+    --primary-foreground: #26040f;
   }
 }
 
 @layer base {
+  html {
+    /* La cabecera fija no debe tapar el elemento enfocado. */
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  input,
+  label,
+  select {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
   :focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
+  }
+}
+
+/* El color primario no se distingue sobre fotos ni fondos oscuros. */
+@utility on-dark {
+  color: var(--ink-foreground);
+
+  & :focus-visible {
+    outline-color: var(--ink-foreground);
   }
 }
 

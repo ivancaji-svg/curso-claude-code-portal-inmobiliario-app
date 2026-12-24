@@ -3,7 +3,7 @@ import { PropertyCard } from "@/components/property/property-card";
 
 // Las columnas dependen del ancho disponible, no del de la pantalla.
 export const propertyGridClassName =
-  "grid gap-6 @xl:grid-cols-2 @3xl:grid-cols-3";
+  "grid gap-x-6 gap-y-12 @xl:grid-cols-2 @3xl:grid-cols-3";
 
 type PropertyGridProps = { properties: PropertySummary[] };
 

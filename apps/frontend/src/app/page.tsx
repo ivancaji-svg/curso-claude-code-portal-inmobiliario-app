@@ -1,6 +1,7 @@
 import { CallToAction } from "@/components/landing/call-to-action";
 import { Hero } from "@/components/landing/hero";
 import { PropertySection } from "@/components/landing/property-section";
+import { PropertyTypeLinks } from "@/components/landing/property-type-links";
 
 export default function HomePage() {
   return (
@@ -12,10 +13,12 @@ export default function HomePage() {
         query={{ featured: true, limit: 6 }}
         link={{ label: "Ver todas", href: "/properties" }}
       />
+      <PropertyTypeLinks />
       <PropertySection
         title="Comprar"
         description="Las últimas propiedades en venta."
         query={{ operation: "SALE", limit: 3 }}
+        hasTintedBackground
         link={{
           label: "Ver propiedades en venta",
           href: "/properties?operation=SALE",

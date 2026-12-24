@@ -29,7 +29,7 @@ export function SortSelect({ value, onChange }: SortSelectProps) {
       <select
         id={selectId}
         value={value || defaultPropertySortOrder}
-        className="h-11 min-w-0 flex-1 rounded-md border border-border bg-background px-3 text-base"
+        className="h-11 min-w-0 flex-1 rounded-md border border-border bg-background px-3 text-base text-foreground transition-colors hover:border-muted-foreground"
         onChange={(event) => {
           const sort = event.target.value;
           // El orden predeterminado no necesita figurar en la URL.

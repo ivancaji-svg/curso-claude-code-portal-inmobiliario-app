@@ -48,7 +48,7 @@ export function PropertyCatalog() {
 
   return (
     <>
-      <h1 className="mb-6 text-3xl font-semibold tracking-tight">
+      <h1 className="mb-8 font-display text-4xl md:text-6xl">
         {filters.operation ? titles[filters.operation] : "Propiedades"}
       </h1>
       <CatalogSearchForm form={form} />

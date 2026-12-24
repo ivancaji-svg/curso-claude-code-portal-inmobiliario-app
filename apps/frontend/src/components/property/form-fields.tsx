@@ -1,7 +1,7 @@
 import { type ComponentProps, useId } from "react";
 
 const controlClassName =
-  "h-11 w-full rounded-md border border-border bg-background px-3 text-base";
+  "h-11 w-full rounded-md border border-border bg-background px-3 text-base text-foreground transition-colors hover:border-muted-foreground";
 
 type InputFieldProps = Omit<
   ComponentProps<"input">,
@@ -84,7 +84,7 @@ export function RadioGroup({
             key={option.value}
             className={
               isInline
-                ? "relative flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-md border border-border px-2.5 text-sm hover:bg-muted has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
+                ? "relative flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-md border border-border bg-background px-2.5 text-sm transition-colors hover:border-foreground has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
                 : "flex min-h-9 cursor-pointer items-center gap-3"
             }
           >

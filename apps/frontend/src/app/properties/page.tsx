@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PropertiesPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto w-full max-w-7xl px-4 py-12 md:py-16 sm:px-6">
       {/* Los parámetros de la URL solo se conocen al atender la visita. */}
       <Suspense fallback={<PropertyGridSkeleton count={6} />}>
         <PropertyCatalog />

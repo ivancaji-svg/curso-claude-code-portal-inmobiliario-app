@@ -57,6 +57,7 @@ export function PropertyFilterFields({ form }: PropertyFilterFieldsProps) {
   function getInputProps(name: PropertyFilterName) {
     return {
       name,
+      autoComplete: "off",
       value: values[name],
       onChange: (event: { target: { value: string } }) =>
         changeValues({ [name]: event.target.value }),

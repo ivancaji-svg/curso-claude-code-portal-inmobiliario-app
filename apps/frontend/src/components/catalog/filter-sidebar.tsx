@@ -73,7 +73,7 @@ export function FilterSidebar({ form, children }: FilterSidebarProps) {
           </Link>
         ) : null}
       </div>
-      <div className="mt-6 lg:flex lg:items-start lg:gap-8">
+      <div className="mt-6 lg:flex lg:items-start lg:gap-10">
         <aside
           id={panelId}
           aria-label="Filtros"
@@ -82,13 +82,13 @@ export function FilterSidebar({ form, children }: FilterSidebarProps) {
           <form
             action="/properties"
             aria-label="Filtrar propiedades"
-            className="rounded-lg border border-border p-4"
+            className="rounded-lg bg-muted p-5"
             onSubmit={handleSubmit}
           >
             <PropertyFilterFields form={form} />
             <button
               type="submit"
-              className="mt-6 h-11 w-full rounded-md bg-primary px-4 font-medium text-primary-foreground hover:opacity-90"
+              className="mt-6 h-11 w-full rounded-md bg-primary px-4 font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               Aplicar filtros
             </button>

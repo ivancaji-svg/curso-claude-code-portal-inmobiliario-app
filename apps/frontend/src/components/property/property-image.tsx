@@ -5,6 +5,8 @@ type PropertyImageProps = {
   alternativeText: string;
   /** Ancho que ocupa la imagen, para descargar un tamaño adecuado. */
   sizes: string;
+  /** Para la imagen más visible al abrir la página. */
+  preload?: boolean;
 };
 
 /** Ocupa todo su contenedor, que debe tener posición relativa. */
@@ -12,6 +14,7 @@ export function PropertyImage({
   url,
   alternativeText,
   sizes,
+  preload = false,
 }: PropertyImageProps) {
   if (url) {
     return (
@@ -20,6 +23,7 @@ export function PropertyImage({
         alt={alternativeText}
         fill
         sizes={sizes}
+        preload={preload}
         className="object-cover"
       />
     );

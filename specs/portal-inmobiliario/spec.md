@@ -199,6 +199,7 @@ Debe incluir:
 - hero;
 - buscador principal;
 - propiedades destacadas;
+- accesos por tipo de propiedad;
 - propiedades en venta;
 - propiedades en arriendo;
 - llamadas a la acción;
@@ -211,6 +212,15 @@ Navegación pública inicial:
 - Comprar
 - Arrendar
 - Ingresar
+
+### Diseño visual
+
+El portal debe transmitir elegancia y modernidad, y ayudar a comparar las propuestas:
+
+- las fotografías son el elemento principal de la portada, las tarjetas y el detalle;
+- el precio y los datos clave se distinguen a primera vista;
+- la paleta y las tipografías son las mismas en todas las páginas;
+- las animaciones son discretas y respetan la preferencia de movimiento reducido.
 
 ---
 

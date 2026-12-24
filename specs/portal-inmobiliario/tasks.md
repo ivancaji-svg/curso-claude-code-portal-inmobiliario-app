@@ -104,6 +104,13 @@
   - Mostrar información completa.
   - Consumir exclusivamente API REST.
 
+- [x] **Paso 13.1 — Diseño visual y fotos de prueba**
+  - Definir paleta, tipografías y estilos comunes.
+  - Rediseñar portada, catálogo, tarjetas y detalle.
+  - Agregar accesos por tipo de propiedad en la portada.
+  - Agregar fotos de prueba al seed.
+  - Revisar con `web-design-guidelines`.
+
 - [ ] **Paso 14 — Galería**
   - Imagen principal.
   - Miniaturas.

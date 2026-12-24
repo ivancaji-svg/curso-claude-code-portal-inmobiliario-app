@@ -11,7 +11,11 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    remotePatterns: [new URL("https://res.cloudinary.com/**")],
+    remotePatterns: [
+      new URL("https://res.cloudinary.com/**"),
+      // Fotos de prueba, hasta integrar la subida a Cloudinary.
+      { protocol: "https", hostname: "images.unsplash.com" },
+    ],
   },
   turbopack: {
     rules: {

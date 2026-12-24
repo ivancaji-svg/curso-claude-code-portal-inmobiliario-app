@@ -21,13 +21,14 @@ export function CatalogSearchForm({ form }: CatalogSearchFormProps) {
         name="search"
         type="search"
         maxLength={maximumSearchLength}
-        placeholder="Ej.: Miraflores"
+        autoComplete="off"
+        placeholder="Ej.: Miraflores…"
         value={form.values.search}
         onChange={(event) => form.changeValues({ search: event.target.value })}
       />
       <button
         type="submit"
-        className="h-11 rounded-md bg-primary px-6 font-medium text-primary-foreground hover:opacity-90"
+        className="h-11 rounded-md bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
       >
         Buscar
       </button>

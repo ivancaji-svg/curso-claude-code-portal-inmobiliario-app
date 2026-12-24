@@ -33,3 +33,12 @@ Thumbs.db
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+!.env.pgadmin.example
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Pruebas
+/coverage/

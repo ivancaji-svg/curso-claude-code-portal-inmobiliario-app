@@ -111,7 +111,7 @@
   - Agregar fotos de prueba al seed.
   - Revisar con `web-design-guidelines`.
 
-- [ ] **Paso 14 — Galería**
+- [x] **Paso 14 — Galería**
   - Imagen principal.
   - Miniaturas.
   - Navegación.

@@ -65,7 +65,7 @@ describe("PropertyDetail", () => {
     });
     expect(
       screen
-        .getByRole("img", { name: "Foto de Departamento en Miraflores" })
+        .getByRole("img", { name: "Foto 2 de Departamento en Miraflores" })
         .getAttribute("src"),
     ).toContain("b.jpg");
   });

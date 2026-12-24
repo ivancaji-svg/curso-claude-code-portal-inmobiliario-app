@@ -1,5 +1,5 @@
 import type { PropertyDetail as PropertyDetailData } from "@portal/shared/types/property";
-import { PropertyImage } from "@/components/property/property-image";
+import { PropertyGallery } from "@/components/property/property-gallery";
 import { formatPrice } from "@/lib/format-price";
 import { getPropertyFacts } from "@/lib/property-facts";
 import { operationLabels, propertyTypeLabels } from "@/lib/property-labels";
@@ -10,20 +10,10 @@ type PropertyDetailProps = { property: PropertyDetailData };
 
 export function PropertyDetail({ property }: PropertyDetailProps) {
   const { images, features } = property;
-  const primaryImage = images.find((image) => image.isPrimary) ?? images[0];
 
   return (
     <article>
-      <div
-        className={`relative overflow-hidden rounded-lg bg-muted ${primaryImage ? "aspect-4/3 sm:aspect-video lg:aspect-21/9" : "h-48"}`}
-      >
-        <PropertyImage
-          url={primaryImage?.url ?? null}
-          alternativeText={`Foto de ${property.title}`}
-          sizes="(min-width: 1280px) 1232px, 100vw"
-          preload
-        />
-      </div>
+      <PropertyGallery images={images} propertyTitle={property.title} />
       <header className="mt-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-5 border-b border-border pb-8 md:mt-10">
         <div className="min-w-0 max-w-4xl">
           <p className="text-muted-foreground">

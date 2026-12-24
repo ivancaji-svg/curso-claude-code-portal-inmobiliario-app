@@ -51,7 +51,7 @@
   - Secciones comprar y arrendar.
   - Llamadas a la acción.
 
-- [ ] **Paso 7.1 — Reestructurar a monorepo**
+- [x] **Paso 7.1 — Reestructurar a monorepo**
   - Configurar npm workspaces.
   - Mover la interfaz a `apps/frontend`.
   - Mover API, servicios, persistencia, migraciones y seed a `apps/backend`.

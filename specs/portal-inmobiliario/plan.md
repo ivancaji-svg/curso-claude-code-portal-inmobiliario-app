@@ -2,8 +2,6 @@
 
 ## 1. Arquitectura
 
-> Estado de las secciones 1, 4 y 15: **propuesta de monorepo, pendiente de aprobación**.
-
 Monorepo con dos aplicaciones Next.js independientes, frontend y backend, que se comunican solo mediante REST.
 
 ```text

@@ -6,13 +6,30 @@ Proyecto base para desarrollar un portal inmobiliario utilizando **Spec-Driven D
 
 ```text
 .
+├── apps/
+│   ├── frontend/     Interfaz Next.js (puerto 3000)
+│   └── backend/      API REST Next.js, migraciones y seed (puerto 3001)
+├── packages/
+│   └── shared/       Tipos y esquemas del contrato REST
+├── specs/
+│   └── portal-inmobiliario/
+│       ├── spec.md
+│       ├── plan.md
+│       └── tasks.md
 ├── CLAUDE.md
-└── specs/
-    └── portal-inmobiliario/
-        ├── spec.md
-        ├── plan.md
-        └── tasks.md
+└── docker-compose.yml  pgAdmin
 ```
+
+## Puesta en marcha
+
+Requiere Node.js y un servidor PostgreSQL.
+
+1. Instala las dependencias con `npm install`.
+2. Copia `apps/backend/.env.example` y `apps/frontend/.env.example` como `.env.local` en su misma carpeta y completa los valores.
+3. Prepara la base de datos con `npm run db:migrate` y `npm run db:seed`.
+4. Inicia ambas aplicaciones con `npm run dev` y abre http://localhost:3000.
+
+Para usar pgAdmin, copia `.env.pgadmin.example` como `.env.pgadmin`, define la contraseña, ejecuta `docker compose up -d` y abre http://localhost:5050.
 
 ## Documentos
 
